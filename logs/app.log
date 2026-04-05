@@ -2705,3 +2705,548 @@ Would you like more information about any of these hotels or assistance with som
 2026-03-25 14:41:24.473 | INFO     | backend.api.main:chat:33 - Message 2 | type=ToolMessage | content='{"booking_reference": "BK-C3458919", "hotel_id": 1, "check_in": "02/04/2026", "check_out": "14/04/2026", "guests": 2, "user_name": "alaa", "user_email": "alaa@alaa.com", "status": "confirmed"}'
 2026-03-25 14:41:24.474 | INFO     | backend.api.main:chat:33 - Message 3 | type=AIMessage | content='Your booking at hotel ID 1 in London from 02/04/2026 to 14/04/2026 for 2 guests has been confirmed.'
 2026-03-25 14:41:24.474 | INFO     | backend.api.main:chat:42 - ✅ Returning ToolMessage content
+2026-03-25 20:50:26.493 | INFO     | backend.graph.graph:<module>:223 - ✅ Hotel Agent Graph built successfully!
+2026-03-26 10:42:45.270 | INFO     | backend.graph.graph:<module>:153 - ✅ Hotel Agent Graph built successfully!
+2026-03-26 10:43:50.085 | INFO     | backend.api.main:chat:18 - 📩 /chat request received
+2026-03-26 10:43:50.103 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 10:43:51.112 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: search_hotels
+2026-03-26 10:43:51.113 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=search_hotels | selected_agent=search_agent | missing_fields=['location']
+2026-03-26 10:43:51.113 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-03-26 10:43:51.114 | INFO     | backend.agents.search_agent:run_search_agent:35 - 🔍 Search Agent running...
+2026-03-26 10:43:51.453 | INFO     | backend.agents.search_agent:run_search_agent:44 - 🔍 Search Agent tool calls: [{'name': 'search_hotels', 'args': {'location': 'London'}, 'id': 'call_EGp5OsqGUh6xsOD5ofI1qNIV', 'type': 'tool_call'}]
+2026-03-26 10:43:51.454 | INFO     | backend.agents.search_agent:run_search_agent:45 - 🔍 Search Agent content: 
+2026-03-26 10:43:51.455 | INFO     | backend.agents.search_agent:run_search_agent:46 - ✅ Search Agent finished
+2026-03-26 10:43:51.467 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-03-26 10:43:51.839 | INFO     | backend.api.main:chat:30 - 📦 Total messages returned by graph: 3
+2026-03-26 10:43:51.840 | INFO     | backend.api.main:chat:33 - Message 0 | type=HumanMessage | content='give me hotels in London'
+2026-03-26 10:43:51.840 | INFO     | backend.api.main:chat:33 - Message 1 | type=AIMessage | content=''
+2026-03-26 10:43:51.841 | INFO     | backend.api.main:chat:33 - Message 2 | type=ToolMessage | content='🏨 Found 2 hotel(s) in London:\n\n\nHotel ID  : 1\nName      : The Grand Palace\nLocation  : London\nRating    : 4.8⭐\nAmenities : WiFi,Pool,Gym,Spa\n────────────────────────────────────────\n\nHotel ID  : 2\nName      : City Lights Inn\nLocation  : London\nRating    : 4.2⭐\nAmenities : WiFi,Breakfast\n────────────────────────────────────────'
+2026-03-26 10:43:51.841 | INFO     | backend.api.main:chat:42 - ✅ Returning ToolMessage content
+2026-03-26 10:44:09.022 | INFO     | backend.api.main:chat:18 - 📩 /chat request received
+2026-03-26 10:44:09.024 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 10:44:09.595 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 10:44:09.595 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 10:44:09.596 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 10:44:09.598 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 10:44:10.395 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 10:44:10.398 | INFO     | backend.api.main:chat:30 - 📦 Total messages returned by graph: 2
+2026-03-26 10:44:10.398 | INFO     | backend.api.main:chat:33 - Message 0 | type=HumanMessage | content='avaialbility for hotel 1'
+2026-03-26 10:44:10.399 | INFO     | backend.api.main:chat:33 - Message 1 | type=AIMessage | content='Please provide the check-in and check-out dates, as well as the number of guests, so I can check the availability for hotel 1.'
+2026-03-26 10:44:10.400 | INFO     | backend.api.main:chat:49 - ✅ Returning non-human message content
+2026-03-26 10:45:02.919 | INFO     | backend.api.main:chat:18 - 📩 /chat request received
+2026-03-26 10:45:02.924 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 10:45:03.604 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 10:45:03.605 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 10:45:03.607 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 10:45:03.609 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 10:45:04.614 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 10:45:04.617 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=2026-04-20, check_out=2026-04-25, guests=2
+2026-03-26 10:45:04.709 | INFO     | backend.api.main:chat:30 - 📦 Total messages returned by graph: 3
+2026-03-26 10:45:04.710 | INFO     | backend.api.main:chat:33 - Message 0 | type=HumanMessage | content='hotel 1 in London chick-in 20/04/2026 check out 25/04/2026 we are 2 guests'
+2026-03-26 10:45:04.710 | INFO     | backend.api.main:chat:33 - Message 1 | type=AIMessage | content=''
+2026-03-26 10:45:04.710 | INFO     | backend.api.main:chat:33 - Message 2 | type=ToolMessage | content='✅ Available Room Types\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nHotel: The Grand Palace\nLocation: London\nRating: 4.8⭐\nStay: 2026-04-20 → 2026-04-25\nGuests: 2\n\nRoom Options:\nStandard\nCapacity: 2 guests\nPrice: $220.0 per night\nAvailable: 10 rooms\nDeluxe\nCapacity: 3 guests\nPrice: $300.0 per night\nAvailable: 6 rooms\nSuite\nCapacity: 4 guests\nPrice: $420.0 per night\nAvailable: 2 rooms\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'
+2026-03-26 10:45:04.711 | INFO     | backend.api.main:chat:42 - ✅ Returning ToolMessage content
+2026-03-26 10:45:14.328 | INFO     | backend.api.main:chat:18 - 📩 /chat request received
+2026-03-26 10:45:14.338 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 10:45:15.564 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: ask_followup
+2026-03-26 10:45:15.565 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['hotel_id']
+2026-03-26 10:45:15.565 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: ask_followup
+2026-03-26 10:45:15.566 | INFO     | backend.api.main:chat:30 - 📦 Total messages returned by graph: 1
+2026-03-26 10:45:15.566 | INFO     | backend.api.main:chat:33 - Message 0 | type=HumanMessage | content='book this hotel'
+2026-03-26 10:45:15.567 | WARNING  | backend.api.main:chat:52 - ⚠️ No valid response found in graph output
+2026-03-26 10:45:32.750 | INFO     | backend.api.main:chat:18 - 📩 /chat request received
+2026-03-26 10:45:32.753 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 10:45:33.490 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: create_booking
+2026-03-26 10:45:33.491 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=create_booking | selected_agent=booking_agent | missing_fields=[]
+2026-03-26 10:45:33.492 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: create_booking
+2026-03-26 10:45:33.493 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-03-26 10:45:34.604 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-03-26 10:45:34.652 | INFO     | backend.api.main:chat:30 - 📦 Total messages returned by graph: 3
+2026-03-26 10:45:34.653 | INFO     | backend.api.main:chat:33 - Message 0 | type=HumanMessage | content='book hotel 1 in London chick-in 20/04/2026 check out 25/04/2026 we are 2 guests in a standard room'
+2026-03-26 10:45:34.654 | INFO     | backend.api.main:chat:33 - Message 1 | type=AIMessage | content=''
+2026-03-26 10:45:34.655 | INFO     | backend.api.main:chat:33 - Message 2 | type=ToolMessage | content='{"success": true, "booking_reference": "BK-85AF6609", "hotel_name": "The Grand Palace", "room_type": "Standard", "check_in": "2026-04-20", "check_out": "2026-04-25", "guests": 2, "status": "confirmed"}'
+2026-03-26 10:45:34.656 | INFO     | backend.api.main:chat:42 - ✅ Returning ToolMessage content
+2026-03-26 10:57:45.382 | INFO     | backend.graph.graph:<module>:153 - ✅ Hotel Agent Graph built successfully!
+2026-03-26 10:58:16.341 | INFO     | backend.api.main:chat:51 - 📩 /chat request received
+2026-03-26 10:58:16.353 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 10:58:17.261 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: search_hotels
+2026-03-26 10:58:17.262 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=search_hotels | selected_agent=search_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 10:58:17.263 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-03-26 10:58:17.266 | INFO     | backend.agents.search_agent:run_search_agent:35 - 🔍 Search Agent running...
+2026-03-26 10:58:17.812 | INFO     | backend.agents.search_agent:run_search_agent:44 - 🔍 Search Agent tool calls: [{'name': 'search_hotels', 'args': {'location': 'London'}, 'id': 'call_z6Mb7Jm1leNDlasCVBv5gUdA', 'type': 'tool_call'}]
+2026-03-26 10:58:17.812 | INFO     | backend.agents.search_agent:run_search_agent:45 - 🔍 Search Agent content: 
+2026-03-26 10:58:17.812 | INFO     | backend.agents.search_agent:run_search_agent:46 - ✅ Search Agent finished
+2026-03-26 10:58:17.815 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-03-26 10:58:18.054 | INFO     | backend.api.main:chat:109 - 🧠 Saved session state: location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None, intent=search_hotels, missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 10:58:18.055 | INFO     | backend.api.main:chat:134 - ✅ Returning ToolMessage content
+2026-03-26 10:58:33.698 | INFO     | backend.api.main:chat:51 - 📩 /chat request received
+2026-03-26 10:58:33.702 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 10:58:34.403 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 10:58:34.403 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 10:58:34.403 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 10:58:34.405 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 10:58:35.520 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 10:58:35.523 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=2023-12-01, check_out=2023-12-05, guests=1
+2026-03-26 10:58:35.554 | INFO     | backend.api.main:chat:109 - 🧠 Saved session state: location=London, hotel_id=1, check_in=None, check_out=None, guests=None, room_type=None, intent=check_availability, missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 10:58:35.554 | INFO     | backend.api.main:chat:134 - ✅ Returning ToolMessage content
+2026-03-26 10:58:55.897 | INFO     | backend.api.main:chat:51 - 📩 /chat request received
+2026-03-26 10:58:55.902 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 10:58:56.736 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: ask_followup
+2026-03-26 10:58:56.736 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 10:58:56.737 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: ask_followup
+2026-03-26 10:58:56.738 | INFO     | backend.api.main:chat:109 - 🧠 Saved session state: location=London, hotel_id=1, check_in=None, check_out=None, guests=None, room_type=None, intent=ask_followup, missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 10:59:14.955 | INFO     | backend.api.main:chat:51 - 📩 /chat request received
+2026-03-26 10:59:14.957 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 10:59:15.685 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: ask_followup
+2026-03-26 10:59:15.685 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['check_out']
+2026-03-26 10:59:15.686 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: ask_followup
+2026-03-26 10:59:15.687 | INFO     | backend.api.main:chat:109 - 🧠 Saved session state: location=London, hotel_id=1, check_in=2026-04-21, check_out=None, guests=2, room_type=None, intent=ask_followup, missing_fields=['check_out']
+2026-03-26 10:59:26.135 | INFO     | backend.api.main:chat:51 - 📩 /chat request received
+2026-03-26 10:59:26.138 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 10:59:26.832 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: ask_followup
+2026-03-26 10:59:26.833 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['check_out']
+2026-03-26 10:59:26.833 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: ask_followup
+2026-03-26 10:59:26.834 | INFO     | backend.api.main:chat:109 - 🧠 Saved session state: location=London, hotel_id=1, check_in=2026-04-21, check_out=2026-04-29, guests=2, room_type=None, intent=ask_followup, missing_fields=['check_out']
+2026-03-26 10:59:48.257 | INFO     | backend.api.main:chat:51 - 📩 /chat request received
+2026-03-26 10:59:48.259 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:04:36.683 | INFO     | backend.graph.graph:<module>:153 - ✅ Hotel Agent Graph built successfully!
+2026-03-26 11:05:03.126 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:05:03.131 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=None, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:05:03.151 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:05:04.143 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: search_hotels
+2026-03-26 11:05:04.143 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=search_hotels | selected_agent=search_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:05:04.145 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-03-26 11:05:04.148 | INFO     | backend.agents.search_agent:run_search_agent:35 - 🔍 Search Agent running...
+2026-03-26 11:05:04.740 | INFO     | backend.agents.search_agent:run_search_agent:44 - 🔍 Search Agent tool calls: [{'name': 'search_hotels', 'args': {'location': 'London'}, 'id': 'call_CBmAjEJMctyz9H9g7nB9HsVJ', 'type': 'tool_call'}]
+2026-03-26 11:05:04.741 | INFO     | backend.agents.search_agent:run_search_agent:45 - 🔍 Search Agent content: 
+2026-03-26 11:05:04.743 | INFO     | backend.agents.search_agent:run_search_agent:46 - ✅ Search Agent finished
+2026-03-26 11:05:04.752 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-03-26 11:05:05.088 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None, intent=search_hotels, missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:05:18.936 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:05:18.938 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:05:18.942 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:05:19.728 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: ask_followup
+2026-03-26 11:05:19.730 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['hotel_id', 'check_in', 'check_out']
+2026-03-26 11:05:19.732 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: ask_followup
+2026-03-26 11:05:19.734 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=None, check_in=None, check_out=None, guests=2, room_type=None, intent=ask_followup, missing_fields=['hotel_id', 'check_in', 'check_out']
+2026-03-26 11:05:35.549 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:05:35.552 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=None, check_in=None, check_out=None, guests=2, room_type=None
+2026-03-26 11:05:35.556 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:05:36.437 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:05:36.439 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=['check_in', 'check_out']
+2026-03-26 11:05:36.442 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:05:36.445 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:05:37.702 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:05:37.708 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=, check_out=, guests=2
+2026-03-26 11:05:37.716 | ERROR    | backend.tools.availability_tools:check_hotel_availability:84 - Error checking availability: time data '' does not match format '%Y-%m-%d'
+2026-03-26 11:05:37.720 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=1, check_in=None, check_out=None, guests=2, room_type=None, intent=check_availability, missing_fields=['check_in', 'check_out']
+2026-03-26 11:06:13.177 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:06:13.178 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=None, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:06:13.180 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:06:14.218 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: search_hotels
+2026-03-26 11:06:14.220 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=search_hotels | selected_agent=search_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:06:14.222 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-03-26 11:06:14.225 | INFO     | backend.agents.search_agent:run_search_agent:35 - 🔍 Search Agent running...
+2026-03-26 11:06:14.893 | INFO     | backend.agents.search_agent:run_search_agent:44 - 🔍 Search Agent tool calls: [{'name': 'search_hotels', 'args': {'location': 'London'}, 'id': 'call_g9TSMxjc784BZnNwjz3nEdsw', 'type': 'tool_call'}]
+2026-03-26 11:06:14.894 | INFO     | backend.agents.search_agent:run_search_agent:45 - 🔍 Search Agent content: 
+2026-03-26 11:06:14.894 | INFO     | backend.agents.search_agent:run_search_agent:46 - ✅ Search Agent finished
+2026-03-26 11:06:14.899 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-03-26 11:06:14.909 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None, intent=search_hotels, missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:06:28.693 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:06:28.694 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:06:28.696 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:06:29.565 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:06:29.566 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 11:06:29.568 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:06:29.571 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:06:30.279 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:06:30.285 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=2023-12-01, check_out=2023-12-05, guests=2
+2026-03-26 11:06:30.330 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=1, check_in=None, check_out=None, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 11:07:08.914 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:07:08.914 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=1, check_in=None, check_out=None, guests=2, room_type=None
+2026-03-26 11:07:08.916 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:07:09.798 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: ask_followup
+2026-03-26 11:07:09.799 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['room_type']
+2026-03-26 11:07:09.800 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: ask_followup
+2026-03-26 11:07:09.800 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=1, check_in=2026-04-04, check_out=2026-04-25, guests=2, room_type=None, intent=ask_followup, missing_fields=['room_type']
+2026-03-26 11:07:18.325 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:07:18.326 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=1, check_in=2026-04-04, check_out=2026-04-25, guests=2, room_type=None
+2026-03-26 11:07:18.329 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:07:19.133 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: create_booking
+2026-03-26 11:07:19.134 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=create_booking | selected_agent=booking_agent | missing_fields=[]
+2026-03-26 11:07:19.134 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: create_booking
+2026-03-26 11:07:19.136 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-03-26 11:07:20.184 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-03-26 11:07:20.213 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=1, check_in=2026-04-04, check_out=2026-04-25, guests=2, room_type=Standard, intent=create_booking, missing_fields=[]
+2026-03-26 11:09:50.344 | INFO     | backend.graph.graph:<module>:153 - ✅ Hotel Agent Graph built successfully!
+2026-03-26 11:10:25.434 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:10:25.435 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=None, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:10:25.455 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:10:26.519 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: search_hotels
+2026-03-26 11:10:26.520 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=search_hotels | selected_agent=search_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:10:26.520 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-03-26 11:10:26.521 | INFO     | backend.agents.search_agent:run_search_agent:35 - 🔍 Search Agent running...
+2026-03-26 11:10:27.026 | INFO     | backend.agents.search_agent:run_search_agent:44 - 🔍 Search Agent tool calls: [{'name': 'search_hotels', 'args': {'location': 'London'}, 'id': 'call_LfDDZZJgCZHKkIxq9pBoP1bY', 'type': 'tool_call'}]
+2026-03-26 11:10:27.027 | INFO     | backend.agents.search_agent:run_search_agent:45 - 🔍 Search Agent content: 
+2026-03-26 11:10:27.027 | INFO     | backend.agents.search_agent:run_search_agent:46 - ✅ Search Agent finished
+2026-03-26 11:10:27.043 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-03-26 11:10:27.309 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None, intent=search_hotels, missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:11:17.418 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:11:17.419 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:11:17.424 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:11:18.337 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:11:18.338 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 11:11:18.339 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:11:18.340 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:11:20.266 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:11:20.269 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=1, check_in=None, check_out=None, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 11:11:32.823 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:11:32.824 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=1, check_in=None, check_out=None, guests=2, room_type=None
+2026-03-26 11:11:32.827 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:11:33.997 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:11:33.997 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 11:11:33.998 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:11:33.999 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:11:35.020 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:11:35.024 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=2026-04-04, check_out=2026-04-25, guests=2
+2026-03-26 11:11:35.059 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=1, check_in=2026-04-04, check_out=2026-04-25, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 11:11:53.410 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:11:53.411 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=1, check_in=2026-04-04, check_out=2026-04-25, guests=2, room_type=None
+2026-03-26 11:11:53.414 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:11:55.410 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: create_booking
+2026-03-26 11:11:55.411 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=create_booking | selected_agent=booking_agent | missing_fields=[]
+2026-03-26 11:11:55.412 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: create_booking
+2026-03-26 11:11:55.414 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-03-26 11:11:56.411 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-03-26 11:11:56.457 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=1, check_in=2026-04-04, check_out=2026-04-25, guests=2, room_type=Deluxe, intent=create_booking, missing_fields=[]
+2026-03-26 11:21:34.644 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:21:34.646 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=None, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:21:34.648 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:21:35.603 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: search_hotels
+2026-03-26 11:21:35.604 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=search_hotels | selected_agent=search_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:21:35.604 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-03-26 11:21:35.606 | INFO     | backend.agents.search_agent:run_search_agent:35 - 🔍 Search Agent running...
+2026-03-26 11:21:35.977 | INFO     | backend.agents.search_agent:run_search_agent:44 - 🔍 Search Agent tool calls: [{'name': 'search_hotels', 'args': {'location': 'London'}, 'id': 'call_aIfY687WUQxFlycD59UejRFi', 'type': 'tool_call'}]
+2026-03-26 11:21:35.978 | INFO     | backend.agents.search_agent:run_search_agent:45 - 🔍 Search Agent content: 
+2026-03-26 11:21:35.980 | INFO     | backend.agents.search_agent:run_search_agent:46 - ✅ Search Agent finished
+2026-03-26 11:21:35.987 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-03-26 11:21:35.998 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None, intent=search_hotels, missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:21:57.341 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:21:57.342 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:21:57.346 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:21:58.248 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:21:58.249 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 11:21:58.251 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:21:58.253 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:21:58.947 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:21:58.950 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=2, check_in=None, check_out=None, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 11:22:37.576 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:22:37.577 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=2, check_in=None, check_out=None, guests=2, room_type=None
+2026-03-26 11:22:37.579 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:22:38.374 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:22:38.374 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 11:22:38.375 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:22:38.377 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:22:39.390 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:22:39.393 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=2, check_in=2026-04-20, check_out=2026-04-25, guests=2
+2026-03-26 11:22:39.402 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=2, check_in=2026-04-20, check_out=2026-04-25, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 11:23:03.920 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:23:03.921 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=2, check_in=2026-04-20, check_out=2026-04-25, guests=2, room_type=None
+2026-03-26 11:23:03.924 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:23:05.106 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: create_booking
+2026-03-26 11:23:05.107 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=create_booking | selected_agent=booking_agent | missing_fields=[]
+2026-03-26 11:23:05.108 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: create_booking
+2026-03-26 11:23:05.109 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-03-26 11:23:06.220 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-03-26 11:23:06.240 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=2, check_in=2026-04-20, check_out=2026-04-25, guests=2, room_type=Deluxe, intent=create_booking, missing_fields=[]
+2026-03-26 11:24:52.519 | INFO     | backend.graph.graph:<module>:153 - ✅ Hotel Agent Graph built successfully!
+2026-03-26 11:25:24.017 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:25:24.020 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=None, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:25:24.038 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:25:25.073 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: search_hotels
+2026-03-26 11:25:25.074 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=search_hotels | selected_agent=search_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:25:25.076 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-03-26 11:25:25.081 | INFO     | backend.agents.search_agent:run_search_agent:35 - 🔍 Search Agent running...
+2026-03-26 11:25:25.593 | INFO     | backend.agents.search_agent:run_search_agent:44 - 🔍 Search Agent tool calls: [{'name': 'search_hotels', 'args': {'location': 'London'}, 'id': 'call_sn5zA3PW1b4BZokUSSaDo9xy', 'type': 'tool_call'}]
+2026-03-26 11:25:25.594 | INFO     | backend.agents.search_agent:run_search_agent:45 - 🔍 Search Agent content: 
+2026-03-26 11:25:25.594 | INFO     | backend.agents.search_agent:run_search_agent:46 - ✅ Search Agent finished
+2026-03-26 11:25:25.598 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-03-26 11:25:25.785 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None, intent=search_hotels, missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:25:32.539 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:25:32.543 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:25:32.547 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:25:33.288 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:25:33.289 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 11:25:33.290 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:25:33.291 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:25:34.119 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:25:34.120 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=2, check_in=None, check_out=None, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 11:25:44.869 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:25:44.870 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=2, check_in=None, check_out=None, guests=2, room_type=None
+2026-03-26 11:25:44.875 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:25:45.582 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:25:45.583 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 11:25:45.583 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:25:45.585 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:25:46.583 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:25:46.587 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=2, check_in=2026-04-20, check_out=2026-04-30, guests=2
+2026-03-26 11:25:46.614 | ERROR    | backend.tools.availability_tools:check_hotel_availability:84 - Error checking availability: (psycopg2.errors.UndefinedColumn) column bookings.booked_price_per_night does not exist
+LINE 2: ...gs_check_out, bookings.guests AS bookings_guests, bookings.b...
+                                                             ^
+
+[SQL: SELECT count(*) AS count_1 
+FROM (SELECT bookings.id AS bookings_id, bookings.booking_reference AS bookings_booking_reference, bookings.hotel_id AS bookings_hotel_id, bookings.room_type_id AS bookings_room_type_id, bookings.user_name AS bookings_user_name, bookings.user_email AS bookings_user_email, bookings.check_in AS bookings_check_in, bookings.check_out AS bookings_check_out, bookings.guests AS bookings_guests, bookings.booked_price_per_night AS bookings_booked_price_per_night, bookings.total_price AS bookings_total_price, bookings.currency AS bookings_currency, bookings.status AS bookings_status, bookings.created_at AS bookings_created_at 
+FROM bookings 
+WHERE bookings.room_type_id = %(room_type_id_1)s AND bookings.status = %(status_1)s AND bookings.check_in < %(check_in_1)s AND bookings.check_out > %(check_out_1)s) AS anon_1]
+[parameters: {'room_type_id_1': 4, 'status_1': 'confirmed', 'check_in_1': datetime.date(2026, 4, 30), 'check_out_1': datetime.date(2026, 4, 20)}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-03-26 11:25:46.617 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=2, check_in=2026-04-20, check_out=2026-04-30, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 11:30:18.880 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:30:18.882 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=None, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:30:18.890 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:30:19.582 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: search_hotels
+2026-03-26 11:30:19.584 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=search_hotels | selected_agent=search_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:30:19.586 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-03-26 11:30:19.588 | INFO     | backend.agents.search_agent:run_search_agent:35 - 🔍 Search Agent running...
+2026-03-26 11:30:19.920 | INFO     | backend.agents.search_agent:run_search_agent:44 - 🔍 Search Agent tool calls: [{'name': 'search_hotels', 'args': {'location': 'London'}, 'id': 'call_Zt3tfVMatoJKXMTVG12RK8rK', 'type': 'tool_call'}]
+2026-03-26 11:30:19.922 | INFO     | backend.agents.search_agent:run_search_agent:45 - 🔍 Search Agent content: 
+2026-03-26 11:30:19.923 | INFO     | backend.agents.search_agent:run_search_agent:46 - ✅ Search Agent finished
+2026-03-26 11:30:19.931 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-03-26 11:30:19.947 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None, intent=search_hotels, missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:30:29.334 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:30:29.336 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:30:29.341 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:30:30.093 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:30:30.095 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 11:30:30.096 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:30:30.099 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:30:31.036 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:30:31.038 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=2, check_in=None, check_out=None, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 11:30:43.306 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:30:43.308 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=2, check_in=None, check_out=None, guests=2, room_type=None
+2026-03-26 11:30:43.311 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:30:43.972 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:30:43.973 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 11:30:43.975 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:30:43.977 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:30:44.766 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:30:44.773 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=2, check_in=2026-04-20, check_out=2026-04-30, guests=2
+2026-03-26 11:30:44.799 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=2, check_in=2026-04-20, check_out=2026-04-30, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 11:31:04.966 | INFO     | backend.api.main:chat:93 - 📩 /chat request received
+2026-03-26 11:31:04.967 | INFO     | backend.api.main:chat:107 - 🧠 Session before invoke | location=London, hotel_id=2, check_in=2026-04-20, check_out=2026-04-30, guests=2, room_type=None
+2026-03-26 11:31:04.970 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:31:05.731 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: create_booking
+2026-03-26 11:31:05.732 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=create_booking | selected_agent=booking_agent | missing_fields=[]
+2026-03-26 11:31:05.734 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: create_booking
+2026-03-26 11:31:05.738 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-03-26 11:31:06.898 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-03-26 11:31:06.942 | INFO     | backend.api.main:chat:134 - 🧠 Saved session state: location=London, hotel_id=2, check_in=2026-04-20, check_out=2026-04-30, guests=2, room_type=Deluxe, intent=create_booking, missing_fields=[]
+2026-03-26 11:42:30.387 | INFO     | backend.graph.graph:<module>:153 - ✅ Hotel Agent Graph built successfully!
+2026-03-26 11:43:32.415 | INFO     | backend.graph.graph:<module>:153 - ✅ Hotel Agent Graph built successfully!
+2026-03-26 11:44:00.450 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-26 11:44:00.454 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=None, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:44:00.480 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:44:01.677 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: search_hotels
+2026-03-26 11:44:01.677 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=search_hotels | selected_agent=search_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:44:01.679 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-03-26 11:44:01.680 | INFO     | backend.agents.search_agent:run_search_agent:35 - 🔍 Search Agent running...
+2026-03-26 11:44:02.136 | INFO     | backend.agents.search_agent:run_search_agent:44 - 🔍 Search Agent tool calls: [{'name': 'search_hotels', 'args': {'location': 'London'}, 'id': 'call_exPjbJWaQfbeZge5kMgij1vr', 'type': 'tool_call'}]
+2026-03-26 11:44:02.137 | INFO     | backend.agents.search_agent:run_search_agent:45 - 🔍 Search Agent content: 
+2026-03-26 11:44:02.137 | INFO     | backend.agents.search_agent:run_search_agent:46 - ✅ Search Agent finished
+2026-03-26 11:44:02.141 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-03-26 11:44:02.448 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None, intent=search_hotels, missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 11:44:11.348 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-26 11:44:11.349 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 11:44:11.352 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:44:11.991 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:44:11.991 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 11:44:11.991 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:44:11.992 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:44:12.907 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:44:12.908 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=London, hotel_id=2, check_in=None, check_out=None, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 11:44:20.813 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-26 11:44:20.813 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=London, hotel_id=2, check_in=None, check_out=None, guests=2, room_type=None
+2026-03-26 11:44:20.815 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:44:21.421 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 11:44:21.422 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=check_availability | selected_agent=availability_agent | missing_fields=[]
+2026-03-26 11:44:21.423 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 11:44:21.424 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-03-26 11:44:22.430 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-03-26 11:44:22.433 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=2, check_in=2026-04-20, check_out=2026-04-25, guests=2
+2026-03-26 11:44:22.470 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=London, hotel_id=2, check_in=2026-04-20, check_out=2026-04-25, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 11:44:28.703 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-26 11:44:28.704 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=London, hotel_id=2, check_in=2026-04-20, check_out=2026-04-25, guests=2, room_type=None
+2026-03-26 11:44:28.705 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:147 - 🧭 Orchestrator Agent running...
+2026-03-26 11:44:29.506 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:152 - ✅ Orchestrator decided intent: create_booking
+2026-03-26 11:44:29.507 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:156 - 🧭 Final routing → intent=create_booking | selected_agent=booking_agent | missing_fields=[]
+2026-03-26 11:44:29.508 | INFO     | backend.graph.graph:route_after_orchestrator:55 - 🧭 Routing after orchestrator with intent: create_booking
+2026-03-26 11:44:29.509 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-03-26 11:44:30.520 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-03-26 11:44:30.562 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=London, hotel_id=2, check_in=2026-04-20, check_out=2026-04-25, guests=2, room_type=Deluxe, intent=create_booking, missing_fields=[]
+2026-03-26 11:44:35.870 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-26 13:42:35.645 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-03-26 13:43:51.828 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-26 13:43:51.831 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=None, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 13:43:51.855 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-03-26 13:43:53.486 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: search_hotels
+2026-03-26 13:43:53.486 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=search_hotels | selected_agent=search_availability_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 13:43:53.488 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-03-26 13:43:53.490 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-03-26 13:43:54.352 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: [{'name': 'search_hotels', 'args': {'location': 'London'}, 'id': 'call_350gLn9oJJMQLcYgLPNN6vgo', 'type': 'tool_call'}]
+2026-03-26 13:43:54.353 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: 
+2026-03-26 13:43:54.354 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-03-26 13:43:54.358 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-03-26 13:43:54.688 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None, intent=search_hotels, missing_fields=['check_in', 'check_out', 'guests']
+2026-03-26 13:44:22.183 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-26 13:44:22.185 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-26 13:44:22.189 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-03-26 13:44:23.165 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 13:44:23.166 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['check_in', 'check_out']
+2026-03-26 13:44:23.167 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: ask_followup
+2026-03-26 13:44:23.169 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=London, hotel_id=1, check_in=None, check_out=None, guests=2, room_type=None, intent=ask_followup, missing_fields=['check_in', 'check_out']
+2026-03-26 13:44:54.575 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-26 13:44:54.576 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=London, hotel_id=1, check_in=None, check_out=None, guests=2, room_type=None
+2026-03-26 13:44:54.580 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-03-26 13:44:57.087 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: check_availability
+2026-03-26 13:44:57.087 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=check_availability | selected_agent=search_availability_agent | missing_fields=[]
+2026-03-26 13:44:57.088 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-26 13:44:57.088 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-03-26 13:44:59.135 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: [{'name': 'check_hotel_availability', 'args': {'hotel_id': 1, 'check_in': '2026-04-20', 'check_out': '2026-04-30', 'guests': 2}, 'id': 'call_KFrenGXqR6gOVxzLwyNaNfQ3', 'type': 'tool_call'}]
+2026-03-26 13:44:59.136 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: 
+2026-03-26 13:44:59.136 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-03-26 13:44:59.139 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=2026-04-20, check_out=2026-04-30, guests=2
+2026-03-26 13:44:59.188 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=London, hotel_id=1, check_in=2026-04-20, check_out=2026-04-30, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-26 13:46:07.793 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-26 13:46:07.794 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=London, hotel_id=1, check_in=2026-04-20, check_out=2026-04-30, guests=2, room_type=None
+2026-03-26 13:46:07.798 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-03-26 13:46:09.188 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: create_booking
+2026-03-26 13:46:09.188 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=create_booking | selected_agent=booking_agent | missing_fields=[]
+2026-03-26 13:46:09.189 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: create_booking
+2026-03-26 13:46:09.190 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-03-26 13:46:09.894 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-03-26 13:46:09.955 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=London, hotel_id=1, check_in=2026-04-20, check_out=2026-04-30, guests=2, room_type=Standard, intent=create_booking, missing_fields=[]
+2026-03-26 14:13:51.294 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-26 14:14:20.898 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-26 14:39:56.601 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-03-26 14:41:42.563 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-03-26 14:43:04.336 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-03-27 13:46:41.787 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-03-27 14:08:24.030 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-03-27 14:12:53.781 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-03-27 14:15:18.770 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-27 14:15:18.774 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=None, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-27 14:15:18.789 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-03-27 14:15:20.547 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: search_hotels
+2026-03-27 14:15:20.548 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=search_hotels | selected_agent=search_availability_agent | missing_fields=['location']
+2026-03-27 14:15:20.548 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-03-27 14:15:20.550 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-03-27 14:15:21.442 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: [{'name': 'search_hotels', 'args': {'location': 'Dubai'}, 'id': 'call_dalq9tRndy7RssLrRlXqenQb', 'type': 'tool_call'}]
+2026-03-27 14:15:21.443 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: 
+2026-03-27 14:15:21.444 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-03-27 14:15:21.448 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: Dubai
+2026-03-27 14:15:22.264 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=dubai, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None, intent=search_hotels, missing_fields=['location']
+2026-03-27 14:15:46.120 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-27 14:15:46.121 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=dubai, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-03-27 14:15:46.125 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-03-27 14:15:47.474 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: check_availability
+2026-03-27 14:15:47.475 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['check_in', 'check_out']
+2026-03-27 14:15:47.476 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: ask_followup
+2026-03-27 14:15:47.477 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=dubai, hotel_id=7, check_in=None, check_out=None, guests=2, room_type=None, intent=ask_followup, missing_fields=['check_in', 'check_out']
+2026-03-27 14:16:14.057 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-27 14:16:14.058 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=dubai, hotel_id=7, check_in=None, check_out=None, guests=2, room_type=None
+2026-03-27 14:16:14.059 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-03-27 14:16:15.478 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: check_availability
+2026-03-27 14:16:15.479 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=check_availability | selected_agent=search_availability_agent | missing_fields=[]
+2026-03-27 14:16:15.480 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: check_availability
+2026-03-27 14:16:15.482 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-03-27 14:16:16.464 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: [{'name': 'check_hotel_availability', 'args': {'hotel_id': 7, 'check_in': '2026-04-20', 'check_out': '2026-04-29', 'guests': 2}, 'id': 'call_GbWeGQF44QLMCvX77g7pho6l', 'type': 'tool_call'}]
+2026-03-27 14:16:16.465 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: 
+2026-03-27 14:16:16.466 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-03-27 14:16:16.473 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=7, check_in=2026-04-20, check_out=2026-04-29, guests=2
+2026-03-27 14:16:16.640 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=dubai, hotel_id=7, check_in=2026-04-20, check_out=2026-04-29, guests=2, room_type=None, intent=check_availability, missing_fields=[]
+2026-03-27 14:16:34.283 | INFO     | backend.api.main:chat:75 - 📩 /chat request received
+2026-03-27 14:16:34.285 | INFO     | backend.api.main:chat:97 - 🧠 Session before invoke | location=dubai, hotel_id=7, check_in=2026-04-20, check_out=2026-04-29, guests=2, room_type=None
+2026-03-27 14:16:34.289 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-03-27 14:16:35.714 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: create_booking
+2026-03-27 14:16:35.715 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=create_booking | selected_agent=booking_agent | missing_fields=[]
+2026-03-27 14:16:35.717 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: create_booking
+2026-03-27 14:16:35.719 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-03-27 14:16:36.860 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-03-27 14:16:36.902 | INFO     | backend.api.main:chat:132 - 🧠 Saved session state: location=Dubai, hotel_id=7, check_in=2026-04-20, check_out=2026-04-29, guests=2, room_type=Standard, intent=create_booking, missing_fields=[]
+2026-03-27 14:34:40.851 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-03-27 14:58:28.723 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-04-05 23:11:16.910 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-04-05 23:12:52.639 | INFO     | backend.api.main:chat:78 - 📩 /chat request received
+2026-04-05 23:12:52.643 | INFO     | backend.api.main:chat:100 - 🧠 Session before invoke | location=None, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-04-05 23:12:52.656 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-04-05 23:12:54.847 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: search_hotels
+2026-04-05 23:12:54.848 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=search_hotels | selected_agent=search_availability_agent | missing_fields=['check_in', 'check_out', 'guests']
+2026-04-05 23:12:54.851 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-04-05 23:12:54.855 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-04-05 23:12:55.334 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: [{'name': 'search_hotels', 'args': {'location': 'London'}, 'id': 'call_JPywQJ09pV3ndx6wy93KhYcY', 'type': 'tool_call'}]
+2026-04-05 23:12:55.335 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: 
+2026-04-05 23:12:55.336 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-04-05 23:12:55.342 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-04-05 23:12:55.883 | INFO     | backend.api.main:chat:135 - 🧠 Saved session state: location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None, intent=search_hotels, missing_fields=['check_in', 'check_out', 'guests']
+2026-04-05 23:13:08.466 | INFO     | backend.api.main:chat:78 - 📩 /chat request received
+2026-04-05 23:13:08.467 | INFO     | backend.api.main:chat:100 - 🧠 Session before invoke | location=London, hotel_id=None, check_in=None, check_out=None, guests=None, room_type=None
+2026-04-05 23:13:08.471 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-04-05 23:13:09.400 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: search_hotels
+2026-04-05 23:13:09.401 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=search_hotels | selected_agent=search_availability_agent | missing_fields=[]
+2026-04-05 23:13:09.403 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-04-05 23:13:09.410 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-04-05 23:13:10.001 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: [{'name': 'check_hotel_availability', 'args': {'hotel_id': 1, 'check_in': '2023-10-01', 'check_out': '2023-10-02', 'guests': 2}, 'id': 'call_Bk2tKb3VRYtLLjzZ6z3aQp9J', 'type': 'tool_call'}]
+2026-04-05 23:13:10.002 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: 
+2026-04-05 23:13:10.003 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-04-05 23:13:10.011 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=2023-10-01, check_out=2023-10-02, guests=2
+2026-04-05 23:13:10.166 | INFO     | backend.api.main:chat:135 - 🧠 Saved session state: location=London, hotel_id=1, check_in=None, check_out=None, guests=2, room_type=None, intent=search_hotels, missing_fields=[]
+2026-04-05 23:13:20.577 | INFO     | backend.api.main:chat:78 - 📩 /chat request received
+2026-04-05 23:13:20.578 | INFO     | backend.api.main:chat:100 - 🧠 Session before invoke | location=London, hotel_id=1, check_in=None, check_out=None, guests=2, room_type=None
+2026-04-05 23:13:20.582 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-04-05 23:13:21.590 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: ask_followup
+2026-04-05 23:13:21.592 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['check_in', 'check_out']
+2026-04-05 23:13:21.594 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: ask_followup
+2026-04-05 23:13:21.595 | INFO     | backend.api.main:chat:135 - 🧠 Saved session state: location=London, hotel_id=1, check_in=None, check_out=None, guests=2, room_type=None, intent=ask_followup, missing_fields=['check_in', 'check_out']
+2026-04-05 23:14:06.375 | INFO     | backend.api.main:chat:78 - 📩 /chat request received
+2026-04-05 23:14:06.376 | INFO     | backend.api.main:chat:100 - 🧠 Session before invoke | location=London, hotel_id=1, check_in=None, check_out=None, guests=2, room_type=None
+2026-04-05 23:14:06.380 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-04-05 23:14:07.468 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: create_booking
+2026-04-05 23:14:07.470 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=create_booking | selected_agent=booking_agent | missing_fields=[]
+2026-04-05 23:14:07.471 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: create_booking
+2026-04-05 23:14:07.474 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-04-05 23:14:08.577 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-04-05 23:14:08.693 | INFO     | backend.api.main:chat:135 - 🧠 Saved session state: location=London, hotel_id=1, check_in=2026-04-08, check_out=2026-04-15, guests=2, room_type=Standard, intent=create_booking, missing_fields=[]
+2026-04-05 23:36:09.363 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-04-05 23:41:42.453 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-04-05 23:43:23.023 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-04-05 23:43:23.800 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-04-05 23:43:23.804 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: create_booking
+2026-04-05 23:43:23.808 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: unknown
+2026-04-05 23:43:23.823 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-04-05 23:43:23.834 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: Nowhere
+2026-04-05 23:47:32.936 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-04-05 23:47:33.742 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-04-05 23:47:33.745 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: create_booking
+2026-04-05 23:47:33.748 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: unknown
+2026-04-05 23:47:33.762 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-04-05 23:47:33.772 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: Nowhere
+2026-04-06 00:01:05.796 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=2026-04-20, check_out=2026-04-22, guests=2
+2026-04-06 00:01:05.802 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=999, check_in=2026-04-20, check_out=2026-04-22, guests=2
+2026-04-06 00:01:24.720 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-04-06 00:01:24.727 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: Nowhere
+2026-04-06 00:01:49.097 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-04-06 00:01:49.112 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=2026-04-20, check_out=2026-04-22, guests=2
+2026-04-06 00:01:49.118 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=999, check_in=2026-04-20, check_out=2026-04-22, guests=2
+2026-04-06 00:01:49.122 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-04-06 00:01:49.129 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: create_booking
+2026-04-06 00:01:49.134 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: unknown
+2026-04-06 00:01:49.147 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-04-06 00:01:49.155 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: Nowhere
+2026-04-06 00:04:41.618 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-04-06 00:04:41.636 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=2026-04-20, check_out=2026-04-22, guests=2
+2026-04-06 00:04:41.640 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=999, check_in=2026-04-20, check_out=2026-04-22, guests=2
+2026-04-06 00:04:41.652 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-04-06 00:04:41.659 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: create_booking
+2026-04-06 00:04:41.665 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: unknown
+2026-04-06 00:04:41.676 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-04-06 00:04:41.680 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: Nowhere

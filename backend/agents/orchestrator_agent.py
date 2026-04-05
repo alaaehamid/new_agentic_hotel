@@ -38,7 +38,7 @@ You are the Orchestrator Agent for a hotel booking system.
 
 Your responsibilities:
 1. Understand the user's latest request
-2. Extract any booking-related fields if clearly present
+2. Extract any hotel-related fields if clearly present
 3. Decide the safest next action
 4. Never invent missing information
 
@@ -88,14 +88,28 @@ def _post_validate_decision(state: dict, decision: RoutingDecision) -> dict:
             missing_fields.append(field_name)
 
     if intent == "search_hotels":
-        if not decision.location:
+        location = decision.location or state.get("location")
+        if not location:
             intent = "ask_followup"
             add_missing("location")
 
     elif intent == "check_availability":
-        if not decision.hotel_id:
-            intent = "ask_followup"
+        hotel_id = decision.hotel_id or state.get("hotel_id")
+        check_in = decision.check_in or state.get("check_in")
+        check_out = decision.check_out or state.get("check_out")
+        guests = decision.guests or state.get("guests")
+
+        if not hotel_id:
             add_missing("hotel_id")
+        if not check_in:
+            add_missing("check_in")
+        if not check_out:
+            add_missing("check_out")
+        if not guests:
+            add_missing("guests")
+
+        if missing_fields:
+            intent = "ask_followup"
 
     elif intent == "create_booking":
         hotel_id = decision.hotel_id or state.get("hotel_id")
@@ -122,10 +136,10 @@ def _post_validate_decision(state: dict, decision: RoutingDecision) -> dict:
         if missing_fields:
             intent = "ask_followup"
 
-    if intent == "search_hotels":
-        selected_agent = "search_agent"
-    elif intent == "check_availability":
-        selected_agent = "availability_agent"
+    # Routing after merge:
+    # search_hotels + check_availability --> search_availability_agent
+    if intent in ["search_hotels", "check_availability"]:
+        selected_agent = "search_availability_agent"
     elif intent == "create_booking":
         selected_agent = "booking_agent"
     else:
@@ -133,15 +147,16 @@ def _post_validate_decision(state: dict, decision: RoutingDecision) -> dict:
 
     return {
         "intent": intent,
-        "location": decision.location,
-        "hotel_id": decision.hotel_id,
-        "check_in": decision.check_in,
-        "check_out": decision.check_out,
-        "guests": decision.guests,
-        "room_type": decision.room_type,
+        "location": decision.location or state.get("location"),
+        "hotel_id": decision.hotel_id or state.get("hotel_id"),
+        "check_in": decision.check_in or state.get("check_in"),
+        "check_out": decision.check_out or state.get("check_out"),
+        "guests": decision.guests or state.get("guests"),
+        "room_type": decision.room_type or state.get("room_type"),
         "missing_fields": missing_fields,
         "selected_agent": selected_agent,
     }
+
 
 def run_orchestrator_agent(state: dict) -> dict:
     logger.info("🧭 Orchestrator Agent running...")
@@ -160,3 +175,5 @@ def run_orchestrator_agent(state: dict) -> dict:
     )
 
     return routed_state
+
+
