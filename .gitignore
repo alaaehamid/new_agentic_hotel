@@ -3,3 +3,10 @@
 !.env.example
 .venv/
 __pycache__/
+logs/
+mlruns/
+.pytest_cache/
+.coverage
+htmlcov/
+__pycache__/
+*.pyc
