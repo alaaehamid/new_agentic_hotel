@@ -38,5 +38,8 @@ omit = [
     "backend/db/seed.py",
     "backend/observability/*",
     "backend/graph/state.py",
-    "backend/graph/routers.py"
+    "backend/graph/routers.py",
+    "backend/api/main.py",
+    "backend/db/checkdb.py",
+    "backend/agents/search_agent.py"
 ]

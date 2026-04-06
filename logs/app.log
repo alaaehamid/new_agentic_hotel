@@ -4388,3 +4388,77 @@ RuntimeError: database exploded
 2026-04-06 22:48:27.066 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
 2026-04-06 22:48:27.070 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
 2026-04-06 22:48:27.074 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: Nowhere
+2026-04-06 22:50:00.209 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-04-06 22:50:00.333 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-04-06 22:50:00.334 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-04-06 22:50:00.336 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-04-06 22:50:00.336 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-04-06 22:50:00.343 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=2026-04-20, check_out=2026-04-22, guests=2
+2026-04-06 22:50:00.349 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=999, check_in=2026-04-20, check_out=2026-04-22, guests=2
+2026-04-06 22:50:00.355 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-04-06 22:50:00.356 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-04-06 22:50:00.359 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-04-06 22:50:00.359 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-04-06 22:50:00.377 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-04-06 22:50:00.380 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: create_booking
+2026-04-06 22:50:00.382 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: unknown
+2026-04-06 22:50:00.406 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-04-06 22:50:00.407 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: search_hotels
+2026-04-06 22:50:00.407 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=search_hotels | selected_agent=search_availability_agent | missing_fields=[]
+2026-04-06 22:50:00.410 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-04-06 22:50:00.410 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: search_hotels
+2026-04-06 22:50:00.410 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['location']
+2026-04-06 22:50:00.412 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-04-06 22:50:00.412 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: create_booking
+2026-04-06 22:50:00.412 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['hotel_id', 'check_in', 'check_out', 'guests', 'room_type', 'user_name', 'user_email']
+2026-04-06 22:50:00.423 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-04-06 22:50:00.424 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: []
+2026-04-06 22:50:00.424 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: I found hotels in London.
+2026-04-06 22:50:00.424 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-04-06 22:50:00.428 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-04-06 22:50:00.428 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: []
+2026-04-06 22:50:00.428 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: Please provide location.
+2026-04-06 22:50:00.428 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-04-06 22:50:00.431 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-04-06 22:50:00.432 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: []
+2026-04-06 22:50:00.432 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: Done
+2026-04-06 22:50:00.432 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-04-06 22:50:00.436 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-04-06 22:50:00.440 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: Nowhere
+2026-04-06 22:50:07.335 | INFO     | backend.graph.graph:<module>:146 - ✅ Hotel Agent Graph built successfully!
+2026-04-06 22:50:07.489 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-04-06 22:50:07.489 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-04-06 22:50:07.492 | INFO     | backend.agents.availability_agent:run_availability_agent:44 - 📅 Availability Agent running...
+2026-04-06 22:50:07.493 | INFO     | backend.agents.availability_agent:run_availability_agent:49 - ✅ Availability Agent done!
+2026-04-06 22:50:07.501 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=1, check_in=2026-04-20, check_out=2026-04-22, guests=2
+2026-04-06 22:50:07.508 | INFO     | backend.tools.availability_tools:check_hotel_availability:24 - 📅 Checking availability | hotel_id=999, check_in=2026-04-20, check_out=2026-04-22, guests=2
+2026-04-06 22:50:07.515 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-04-06 22:50:07.516 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-04-06 22:50:07.518 | INFO     | backend.agents.booking_agent:run_booking_agent:37 - 🛎️ Booking Agent running...
+2026-04-06 22:50:07.518 | INFO     | backend.agents.booking_agent:run_booking_agent:43 - ✅ Booking Agent done!
+2026-04-06 22:50:07.547 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: search_hotels
+2026-04-06 22:50:07.549 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: create_booking
+2026-04-06 22:50:07.551 | INFO     | backend.graph.graph:route_after_orchestrator:57 - 🧭 Routing after orchestrator with intent: unknown
+2026-04-06 22:50:07.588 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-04-06 22:50:07.588 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: search_hotels
+2026-04-06 22:50:07.588 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=search_hotels | selected_agent=search_availability_agent | missing_fields=[]
+2026-04-06 22:50:07.590 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-04-06 22:50:07.590 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: search_hotels
+2026-04-06 22:50:07.591 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['location']
+2026-04-06 22:50:07.593 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:162 - 🧭 Orchestrator Agent running...
+2026-04-06 22:50:07.593 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:167 - ✅ Orchestrator decided intent: create_booking
+2026-04-06 22:50:07.593 | INFO     | backend.agents.orchestrator_agent:run_orchestrator_agent:171 - 🧭 Final routing → intent=ask_followup | selected_agent=response_agent | missing_fields=['hotel_id', 'check_in', 'check_out', 'guests', 'room_type', 'user_name', 'user_email']
+2026-04-06 22:50:07.608 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-04-06 22:50:07.608 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: []
+2026-04-06 22:50:07.608 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: I found hotels in London.
+2026-04-06 22:50:07.608 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-04-06 22:50:07.611 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-04-06 22:50:07.611 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: []
+2026-04-06 22:50:07.611 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: Please provide location.
+2026-04-06 22:50:07.611 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-04-06 22:50:07.613 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:63 - 🏨 Search & Availability Agent running...
+2026-04-06 22:50:07.613 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:72 - 🏨 Tool calls: []
+2026-04-06 22:50:07.614 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:73 - 🏨 Content: Done
+2026-04-06 22:50:07.614 | INFO     | backend.agents.search_availability_agent:run_search_availability_agent:74 - ✅ Search & Availability Agent finished
+2026-04-06 22:50:07.618 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: London
+2026-04-06 22:50:07.621 | INFO     | backend.tools.search_tools:search_hotels:13 - 🔍 Searching hotels in: Nowhere
