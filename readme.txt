@@ -5,3 +5,6 @@ streamlit run streamlit_app.py
 data base :
 check the .env for DB URL
 python -m backend.db.seed # to create and fill out the tabels
+
+
+![Tests](https://github.com/USERNAME/REPO/actions/workflows/tests.yml/badge.svg)

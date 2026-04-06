@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/alaae/itc/WEEK8/hotel-booking-v2/mlruns/595666265148138461/adc09b6aeed54cc1b805d80334d2683d/artifacts
+end_time: 1775510287719
+entry_point_name: ''
+experiment_id: '595666265148138461'
+lifecycle_stage: active
+run_id: adc09b6aeed54cc1b805d80334d2683d
+run_name: test_run
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1775510287648
+status: 3
+tags: []
+user_id: alaae
